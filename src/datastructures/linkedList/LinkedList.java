@@ -6,8 +6,8 @@ public class LinkedList {
     private Node tail;
     private int length;
 
-    class Node {
-        int value;
+    public class Node {
+        public int value;
         Node next;
 
         Node(int value) {
@@ -54,4 +54,22 @@ public class LinkedList {
         length++;
     }
 
+    public Node removeLast() {
+        if (this.length == 0)
+            return null;
+        Node temp = this.head;
+        Node prev = this.head;
+        while (temp.next != null) {
+            prev = temp;
+            temp = temp.next;
+        }
+        this.tail = prev;
+        this.tail.next = null;
+        this.length--;
+        if (this.length == 0) {
+            this.head = null;
+            this.tail = null;
+        }
+        return temp;
+    }
 }
