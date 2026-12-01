@@ -2,15 +2,14 @@ package datastructures.linkedList;
 
 public class Main {
     public static void main(String[] args) {
-        LinkedList linkedList = new LinkedList(2);
+        LinkedList linkedList = new LinkedList(0);
         linkedList.append(1);
+        linkedList.append(2);
+        linkedList.append(3);
 
-        // (2) Items - Returns 2 Node
-        System.out.println(linkedList.removeFirst().value);
-        // (1) Item - Returns 1 Node
-        System.out.println(linkedList.removeFirst().value);
-        // (0) Items - Returns null
-        System.out.println(linkedList.removeFirst());
+        System.out.println(linkedList.get(2).value + "\n");
+
+        linkedList.printList();
 
     }
 }
