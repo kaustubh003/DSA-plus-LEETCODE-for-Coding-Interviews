@@ -96,7 +96,7 @@ public class LinkedList {
     }
 
     public Node get(int index) {
-        if (this.length == 0 || index < 0 || index >= length)
+        if (this.length == 0 || index < 0 || index >= this.length)
             return null;
         Node temp = this.head;
         for (int i = 0; i < index; i++) {
@@ -105,4 +105,11 @@ public class LinkedList {
         return temp;
     }
 
+    public boolean set(int index, int value) {
+        Node temp = this.get(index);
+        if (temp == null)
+            return false;
+        temp.value = value;
+        return true;
+    }
 }
