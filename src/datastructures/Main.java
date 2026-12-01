@@ -1,7 +1,14 @@
 package datastructures;
 
+import datastructures.linkedList.LinkedList;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello World!!!");
+        LinkedList linkedList = new LinkedList(1);
+
+        linkedList.append(2);
+
+        linkedList.printList();
+
     }
 }
