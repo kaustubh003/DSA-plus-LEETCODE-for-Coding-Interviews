@@ -51,7 +51,7 @@ public class LinkedList {
             this.tail.next = newNode;
             this.tail = newNode;
         }
-        length++;
+        this.length++;
     }
 
     public Node removeLast() {
@@ -80,7 +80,7 @@ public class LinkedList {
         else
             newNode.next = this.head;
         this.head = newNode;
-        length++;
+        this.length++;
     }
 
     public Node removeFirst() {
@@ -89,7 +89,7 @@ public class LinkedList {
         Node temp = this.head;
         this.head = this.head.next;
         temp.next = null;
-        length--;
+        this.length--;
         if (length == 0)
             this.tail = null;
         return temp;
@@ -112,4 +112,24 @@ public class LinkedList {
         temp.value = value;
         return true;
     }
+
+    public boolean insert(int index, int value) {
+        if (index < 0 || index > this.length)
+            return false;
+        if (index == 0) {
+            prepend(value);
+            return true;
+        }
+        if (index == this.length) {
+            append(value);
+            return true;
+        }
+        Node newNode = new Node(value);
+        Node temp = get(index - 1);
+        newNode.next = temp.next;
+        temp.next = newNode;
+        this.length++;
+        return true;
+    }
+
 }
