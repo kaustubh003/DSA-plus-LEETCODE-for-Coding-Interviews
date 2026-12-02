@@ -117,15 +117,15 @@ public class LinkedList {
         if (index < 0 || index > this.length)
             return false;
         if (index == 0) {
-            prepend(value);
+            this.prepend(value);
             return true;
         }
         if (index == this.length) {
-            append(value);
+            this.append(value);
             return true;
         }
         Node newNode = new Node(value);
-        Node temp = get(index - 1);
+        Node temp = this.get(index - 1);
         newNode.next = temp.next;
         temp.next = newNode;
         this.length++;
@@ -136,13 +136,13 @@ public class LinkedList {
         if (index < 0 || index >= this.length)
             return null;
         if (index == 0) {
-            return removeFirst();
+            return this.removeFirst();
         }
         if (index == this.length - 1) {
-            return removeLast();
+            return this.removeLast();
         }
 
-        Node prev = get(index - 1);
+        Node prev = this.get(index - 1);
         Node temp = prev.next;
 
         prev.next = temp.next;
@@ -152,9 +152,9 @@ public class LinkedList {
     }
 
     public void reverse() {
-        Node temp = head;
-        head = tail;
-        tail = temp;
+        Node temp = this.head;
+        this.head = this.tail;
+        this.tail = temp;
         Node after = temp.next;
         Node before = null;
         for (int i = 0; i < this.length; i++) {
