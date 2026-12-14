@@ -118,4 +118,13 @@ public class DoublyLinkedList {
         return temp;
     }
 
+    public boolean set(int index, int value) {
+        Node temp = this.get(index);
+        if (temp != null) {
+            temp.value = value;
+            return true;
+        }
+        return false;
+    }
+
 }
