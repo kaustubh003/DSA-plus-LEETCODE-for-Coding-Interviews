@@ -127,4 +127,25 @@ public class DoublyLinkedList {
         return false;
     }
 
+    public boolean insert(int index, int value) {
+        if (index < 0 || index > this.length) return false;
+        if (index == 0) {
+            this.prepend(value);
+            return true;
+        }
+        if (index == this.length) {
+            this.append(value);
+            return true;
+        }
+        Node newNode = new Node(value);
+        Node before = this.get(index - 1);
+        Node after = before.next;
+        newNode.prev = before;
+        newNode.next = after;
+        before.next = newNode;
+        after.prev = newNode;
+        this.length++;
+        return true;
+    }
+
 }
