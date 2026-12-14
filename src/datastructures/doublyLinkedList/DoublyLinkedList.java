@@ -151,10 +151,10 @@ public class DoublyLinkedList {
     public Node remove(int index) {
         if (index < 0 || index >= this.length) return null;
         if (index == 0) {
-            return removeFirst();
+            return this.removeFirst();
         }
         if (index == this.length - 1) {
-            return removeLast();
+            return this.removeLast();
         }
         Node temp = this.get(index);
 
