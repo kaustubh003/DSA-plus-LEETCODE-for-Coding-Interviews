@@ -42,9 +42,19 @@ public class Stack {
             this.top = newNode;
         } else {
             newNode.next = this.top;
-            top = newNode;
+            this.top = newNode;
         }
-        height++;
+        this.height++;
     }
 
+    public Node pop() {
+        if (this.height == 0) return null;
+
+        Node temp = this.top;
+        this.top = this.top.next;
+        temp.next = null;
+
+        this.height--;
+        return temp;
+    }
 }
