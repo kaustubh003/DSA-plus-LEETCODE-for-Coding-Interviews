@@ -1,0 +1,45 @@
+package datastructures.queue;
+
+public class Queue {
+
+    private Node first;
+    private Node last;
+    private int length;
+
+    class Node {
+        public int value;
+        Node next;
+
+        Node(int value) {
+            this.value = value;
+        }
+    }
+
+    public Queue(int value) {
+        Node newNode = new Node(value);
+        this.first = newNode;
+        this.last = newNode;
+        this.length = 1;
+    }
+
+    public void printQueue() {
+        Node temp = this.first;
+        while (temp != null) {
+            System.out.println(temp.value);
+            temp = temp.next;
+        }
+    }
+
+    public void getFirst() {
+        System.out.println("First: " + this.first.value);
+    }
+
+    public void getLast() {
+        System.out.println("Last: " + this.last.value);
+    }
+
+    public void getLength() {
+        System.out.println("Length: " + this.length);
+    }
+
+}
