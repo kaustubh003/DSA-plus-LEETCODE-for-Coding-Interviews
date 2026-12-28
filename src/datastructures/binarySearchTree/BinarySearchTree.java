@@ -16,7 +16,7 @@ public class BinarySearchTree {
     public boolean insert(int value) {
         Node newNode = new Node(value);
         if (this.root == null) {
-            this.root= newNode;
+            this.root = newNode;
             return true;
         }
         Node temp = this.root;
@@ -36,5 +36,19 @@ public class BinarySearchTree {
                 temp = temp.right;
             }
         }
+    }
+
+    public boolean contains(int value) {
+        Node temp = this.root;
+        while (temp != null) {
+            if (value < temp.value) {
+                temp = temp.left;
+            } else if (value > temp.value) {
+                temp = temp.right;
+            } else {
+                return true;
+            }
+        }
+        return false;
     }
 }
