@@ -44,14 +44,24 @@ public class HashTable {
     public void set(String key, int value) {
         int index = hash(key);
         Node newNode = new Node(key, value);
-        if (dataMap[index] == null) {
-            dataMap[index] = newNode;
+        if (this.dataMap[index] == null) {
+            this.dataMap[index] = newNode;
         } else {
-            Node temp = dataMap[index];
+            Node temp = this.dataMap[index];
             while (temp.next != null) {
                 temp = temp.next;
             }
             temp.next = newNode;
         }
+    }
+
+    public int get(String key) {
+        int index = hash(key);
+        Node temp = this.dataMap[index];
+        while (temp != null) {
+            if (temp.key.equals(key)) return temp.value;
+            temp = temp.next;
+        }
+        return 0;
     }
 }
